@@ -4,6 +4,7 @@ This directory holds the portable Neovim config:
 
 - `init.lua` - editor options and plugin list
 - `lua/notes.lua` - Markdown keymaps and Obsidian setup
+- `lua/whitespace.lua` - highlights trailing whitespace
 - `nvim-pack-lock.json` - exact commit of every plugin, written by `vim.pack`
 
 This repo is a recipe, not a backup. Neovim itself and the plugin code are
@@ -28,14 +29,19 @@ downloaded again on a new machine; the lockfile makes the plugin versions match.
    brew install pngpaste imagemagick  # for :Obsidian paste_img
    ```
 
-2. Clone this repo and copy the config into place:
+2. Clone this repo and symlink the portable files into place:
 
    ```sh
    git clone git@github.com:jackys-95/dotfiles.git ~/github/dotfiles
+   R=~/github/dotfiles/nvim
    mkdir -p ~/.config/nvim/lua
-   cp ~/github/dotfiles/nvim/init.lua ~/github/dotfiles/nvim/nvim-pack-lock.json ~/.config/nvim/
-   cp ~/github/dotfiles/nvim/lua/notes.lua ~/.config/nvim/lua/
+   for f in init.lua nvim-pack-lock.json lua/notes.lua lua/whitespace.lua; do
+     ln -sfn "$R/$f" ~/.config/nvim/$f
+   done
    ```
+
+   The links keep `~/.config/nvim` pointing at the repo, so edits there are edits to
+   the repo. `local.lua` is not linked; create it by hand (see below).
 
 3. Start `nvim`. `vim.pack` asks to confirm the main plugin list, then installs
    the plugins at the commits recorded in the lockfile. `md-render.nvim` is
@@ -66,14 +72,16 @@ unconfigured, and the `<leader>o` keys are not defined. Check with
 
 ## Keeping the repo in sync
 
-The live config is `~/.config/nvim`; this repo holds a copy, so changes do not
-flow automatically. After editing the config or after `vim.pack.update()`
-rewrites the lockfile, sync the portable files back and commit:
+The portable files in `~/.config/nvim` are symlinks into this repo, so editing them
+edits the repo directly. After changes, including the lockfile rewritten by
+`vim.pack.update()`, review and commit in the repo:
 
 ```sh
-cp ~/.config/nvim/init.lua ~/.config/nvim/nvim-pack-lock.json ~/github/dotfiles/nvim/
-cp ~/.config/nvim/lua/notes.lua ~/github/dotfiles/nvim/lua/
+cd ~/github/dotfiles && git status nvim
 ```
+
+If you add a new portable file to the config, link it the same way and add it to
+the list in the setup step.
 
 ## Plugins
 

@@ -31,6 +31,26 @@ local function link_target_at_cursor()
 end
 
 function M.setup()
+  -- obsidian.nvim completes through an in-process LSP; Neovim's native completion
+  -- needs to be enabled for it. Trigger on every ASCII character so `[[`, `#^` and
+  -- `^^` all open the menu. Not needed on Neovim 0.13+.
+  local trigger_chars = {}
+  for i = 32, 126 do
+    table.insert(trigger_chars, string.char(i))
+  end
+
+  vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(ev)
+      local client = vim.lsp.get_client_by_id(ev.data.client_id)
+      if client and client.name == "obsidian-ls" then
+        client.server_capabilities.completionProvider.triggerCharacters = trigger_chars
+        -- noselect so Enter never accepts an item by accident and creates a note
+        vim.bo[ev.buf].completeopt = "menuone,noselect,fuzzy,nosort"
+        vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+      end
+    end,
+  })
+
   vim.api.nvim_create_autocmd("FileType", {
     pattern = "markdown",
     callback = function(ev)
