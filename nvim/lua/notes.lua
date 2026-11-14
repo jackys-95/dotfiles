@@ -105,6 +105,24 @@ function M.setup()
       end
     end
   end
+  -- Markdown inside a vault indents with real tabs, matching Obsidian's setting.
+  -- Other Markdown files keep the global space-based indentation.
+  vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function(ev)
+      local file = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(ev.buf), ":p")
+      for _, ws in ipairs(workspaces) do
+        if vim.startswith(file, ws.path .. "/") then
+          vim.opt_local.expandtab = false
+          vim.opt_local.tabstop = 4
+          vim.opt_local.shiftwidth = 4
+          vim.opt_local.softtabstop = 0
+          return
+        end
+      end
+    end,
+  })
+
   if #workspaces > 0 then
     require("obsidian").setup({
       legacy_commands = false,
