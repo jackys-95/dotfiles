@@ -4,7 +4,7 @@ This directory contains installation and usage guides for terminal applications 
 
 | Tool | Guide | Purpose |
 |---|---|---|
-| mdterm | [mdterm/README.md](mdterm/README.md) | Markdown viewing in Rex, including image and Mermaid behavior |
+| mdterm | [mdterm/README.md](mdterm/README.md) | Markdown viewing in Ghostty and Rex, including image and Mermaid behavior |
 
 Add another tool here when it needs its own reproducible setup notes.
 

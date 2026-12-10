@@ -12,7 +12,9 @@ downloaded again on a new machine; the lockfile makes the plugin versions match.
 
 ## Setup on a new machine
 
-1. Install the tools Neovim depends on:
+1. Install the tools Neovim depends on.
+
+   **macOS**
 
    ```sh
    brew install neovim ripgrep
@@ -27,6 +29,34 @@ downloaded again on a new machine; the lockfile makes the plugin versions match.
    ```sh
    brew install fd                    # silences a telescope health warning
    brew install pngpaste imagemagick  # for :Obsidian paste_img
+   ```
+
+   **Ubuntu 24.04 with Ghostty**
+
+   Don't use `apt install neovim`: Ubuntu 24.04 ships 0.9.5, which is too old for
+   this config. The Neovim project has no apt repository of its own, and does not
+   maintain the `neovim-ppa` PPAs
+   ([INSTALL.md](https://github.com/neovim/neovim/blob/master/INSTALL.md)). When
+   checked on 2026-12-10, the stable PPA had no 24.04 build and the unstable PPA
+   had daily development builds. Use the upstream release instead (x86_64):
+
+   ```sh
+   sudo apt install git curl build-essential ripgrep
+   mkdir -p ~/.local/opt ~/.local/bin
+   curl -L https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz |
+     tar -xz -C ~/.local/opt
+   mv ~/.local/opt/nvim-linux-x86_64 ~/.local/opt/nvim-v0.12.6
+   ln -sfn ~/.local/opt/nvim-v0.12.6/bin/nvim ~/.local/bin/nvim
+   ```
+
+   No font setup is needed: Ghostty has Nerd Font icons built in.
+
+   Optional:
+
+   ```sh
+   sudo apt install fd-find       # silences a telescope health warning
+   sudo apt install wl-clipboard  # for :Obsidian paste_img (Wayland; xclip on X11)
+   sudo apt install ffmpeg        # lets md-render convert non-PNG images
    ```
 
 2. Clone this repo and symlink the portable files into place:
@@ -105,7 +135,7 @@ preview, `<leader>ms` source and preview split, and `<leader>o` followed by
 Neovim. Inline images use Kitty graphics; Mermaid diagrams rendered as images
 depend on the same image output path.
 
-### Rex limitation (checked 2026-11-11)
+### Rex limitation (macOS, checked 2026-11-11)
 
 In Rex, a shell can display the Kitty checkerboard test image, but Neovim cannot:
 
