@@ -31,14 +31,9 @@ downloaded again on a new machine; the lockfile makes the plugin versions match.
    brew install pngpaste imagemagick  # for :Obsidian paste_img
    ```
 
-   **Ubuntu 24.04 with Ghostty**
+   **Ubuntu 24.04 and 26.04.1 LTS with Ghostty**
 
-   Don't use `apt install neovim`: Ubuntu 24.04 ships 0.9.5, which is too old for
-   this config. The Neovim project has no apt repository of its own, and does not
-   maintain the `neovim-ppa` PPAs
-   ([INSTALL.md](https://github.com/neovim/neovim/blob/master/INSTALL.md)). When
-   checked on 2026-12-10, the stable PPA had no 24.04 build and the unstable PPA
-   had daily development builds. Use the upstream release instead (x86_64):
+   Don't use `apt install neovim`: Ubuntu 24.04 ships 0.9.5 and 26.04.1 ships 0.11.6, both too old for this config. The Neovim project has no apt repository of its own, and does not maintain the `neovim-ppa` PPAs ([INSTALL.md](https://github.com/neovim/neovim/blob/master/INSTALL.md)). When checked on 2026-12-10, the stable PPA had no 24.04 build and the unstable PPA had daily development builds. Use the upstream release instead (x86_64). These steps were checked on 26.04.1 on 2026-12-12:
 
    ```sh
    sudo apt install git curl build-essential ripgrep

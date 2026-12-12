@@ -1,6 +1,6 @@
 # mdterm
 
-mdterm is a Rust terminal Markdown viewer. This guide covers Ubuntu 24.04 with Ghostty, and macOS with Rex. The pinned revision was tested in Rex on 2026-11-11.
+mdterm is a Rust terminal Markdown viewer. This guide covers Ubuntu 24.04 and 26.04.1 LTS with Ghostty, and macOS with Rex. The pinned revision was tested in Rex on 2026-11-11.
 
 ## Install the tested revision
 
@@ -14,7 +14,7 @@ macOS:
 xcode-select --install   # skip if the command line tools are already installed
 ```
 
-Ubuntu 24.04:
+Ubuntu 24.04 and 26.04.1:
 
 ```sh
 sudo apt install git curl build-essential
@@ -75,4 +75,4 @@ MDTERM_IMAGE_PROTOCOL=kitty mdterm "/path/to/note.md"
 - Inline photos render through Kitty graphics in Ghostty, and in Rex when the override is active. For native-size inspection, use `xdg-open "/path/to/image.png"` on Ubuntu. On macOS, use `open -a Preview "/path/to/image.png"` and choose View > Actual Size.
 - Leave automatic image protocol detection enabled outside Rex unless the terminal is known to support Kitty graphics.
 
-These behaviors were checked in Rex with an actual photo and a Mermaid flowchart on 2026-11-11. mdterm was also checked in Ghostty on Ubuntu 24.04 on 2026-12-10 and displayed well; Mermaid was not checked separately there.
+These behaviors were checked in Rex with an actual photo and a Mermaid flowchart on 2026-11-11. mdterm was also checked in Ghostty on Ubuntu 24.04 on 2026-12-10 and displayed well; Mermaid was not checked separately there. It was also checked in Ghostty on Ubuntu 26.04.1 on 2026-12-12 and worked.
