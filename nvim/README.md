@@ -81,12 +81,9 @@ downloaded again on a new machine; the lockfile makes the plugin versions match.
 
 ## Machine-specific settings (private)
 
-Anything private or machine-specific lives in `~/.config/nvim/local.lua`, which is
-**not** part of this repo (it is listed in `.gitignore`, and the sync commands
-below copy only the portable config files).
+Anything private or machine-specific lives in `~/.config/nvim/local.lua`, which is **not** part of this repo (it is listed in `.gitignore` and is not one of the symlinked files).
 
-Currently it holds one setting, the Obsidian vault path. Create the file by hand
-on each machine:
+Currently it holds the Obsidian vault paths. Create the file by hand on each machine. For one vault:
 
 ```lua
 -- ~/.config/nvim/local.lua
@@ -95,10 +92,19 @@ return {
 }
 ```
 
-Then restart nvim. The Obsidian plugin is only configured when this file exists
-and the folder it points to exists. Without it, the plugin installs but stays
-unconfigured, and the `<leader>o` keys are not defined. Check with
-`:checkhealth obsidian`.
+For several vaults, use `vaults` instead. If both are set, `vault` is ignored. `name` defaults to `notes`, so give each vault its own:
+
+```lua
+-- ~/.config/nvim/local.lua
+return {
+  vaults = {
+    { name = "personal", path = "~/path/to/personal/vault" },
+    { name = "work", path = "~/path/to/work/vault" },
+  },
+}
+```
+
+Then restart nvim. The Obsidian plugin is only configured when this file exists and at least one vault folder in it exists; folders that don't exist are skipped. Otherwise the plugin installs but stays unconfigured, and the `<leader>o` keys are not defined. Check with `:checkhealth obsidian`.
 
 ## Keeping the repo in sync
 
